@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_0588f560676deab212f1aece726fe757 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+        <div style="
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 430px;
+            z-index: 1000;
+            background-color: white;
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+        ">
+            <h4 style="margin:0; text-align:center; margin-bottom:8px;">📊 Monitoreo de Medios</h4>
+
+            <div style="display:flex; gap:10px;">
+                <div style="width:55%; border-right:1px solid #ddd; padding-right:8px;">
+                    <strong>🗂️ Conflictos por tipo</strong>
+                    <div style="max-height:120px; overflow-y:auto; margin-bottom:8px;">
+                        
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:orange;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Social: <strong>3</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:black;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Crimen organizado: <strong>2</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:green;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Medioambiental: <strong>2</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:gray;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Población indígena desplazada: <strong>1</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:purple;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Político: <strong>1</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:blue;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Electoral: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:red;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Personas indígenas desaparecidas: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:#f78fb3;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Agrario: <strong>0</strong></span>
+            </div>
+            
+            <div style="display:flex; align-items:center; margin-bottom:4px;">
+                <span style="
+                    width:10px;
+                    height:10px;
+                    border-radius:50%;
+                    background-color:cadetblue;
+                    display:inline-block;
+                    margin-right:6px;
+                "></span>
+                <span>Religioso: <strong>0</strong></span>
+            </div>
+            
+                    </div>
+
+                    <strong>📅 Notas por día</strong>
+                    <div style="max-height:100px; overflow-y:auto;">
+                        
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>27/05/2026</span>
+                <span style="font-weight: bold;">9</span>
+            </div>
+            
+                    </div>
+                </div>
+
+                <div style="width:45%; padding-left:6px;">
+                    <strong>👥 Pueblos afectados</strong>
+                    <div style="max-height:120px; overflow-y:auto; margin-bottom:8px;">
+                        
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Nahuas</span>
+                <span style="font-weight: bold;">4</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Yoreme</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Pimas</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Triquis</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Popoloca</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; 
+                        margin-bottom: 2px; padding-bottom: 2px;
+                        border-bottom: 1px dashed #eee;">
+                <span>Mayos</span>
+                <span style="font-weight: bold;">1</span>
+            </div>
+            
+                    </div>
+
+                    <strong>🧭 Contexto</strong><br>
+                    <small><strong>Periodo:</strong> 27/05/2026 a 27/05/2026</small><br>
+                    <small><strong>Pueblo:</strong> Todos los pueblos indígenas</small>
+
+                    <hr style="margin:8px 0;">
+
+                    <strong>📌 Total de notas consultadas</strong>
+                    <div style="font-size:20px; text-align:center; font-weight:bold; color:#2c3e50; margin-top:4px;">
+                        9
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    
+            <div class="folium-map" id="map_0588f560676deab212f1aece726fe757" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_0588f560676deab212f1aece726fe757 = L.map(
+                "map_0588f560676deab212f1aece726fe757",
+                {
+                    center: [23.6345, -102.5528],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_649ab0ff62b5e3fac5497dc771c1fca1 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_649ab0ff62b5e3fac5497dc771c1fca1.addTo(map_0588f560676deab212f1aece726fe757);
+        
+    
+            var feature_group_8ff1ecd379a38bb51ffc4d8e9fe139e7 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_8ff1ecd379a38bb51ffc4d8e9fe139e7.addTo(map_0588f560676deab212f1aece726fe757);
+        
+    
+            var feature_group_7b424221ceffe8057d7d615df9c258e6 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_02b680f428da931a05824d06b67df6c3 = L.circleMarker(
+                [19.3503329, -99.1620971],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_7b424221ceffe8057d7d615df9c258e6);
+        
+    
+        var popup_0e8e65e994fabe40dcab54217b936e8c = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_49da139386fd8265153d2f50b146b53c = $(`<div id="html_49da139386fd8265153d2f50b146b53c" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Pueblos originarios de Culhuacán toman Av. Santa Ana; denuncian invasión de predio ejidal con permiso del alcalde Giovani Gutiérrez</strong><br>                 <small><strong>📌Lugar:</strong> Alcaldía Coyoacán, CDMX</small><br>                 <small><strong>👥Pueblo:</strong> Nahuas</small><br>                 <small><strong>🌍Tipo:</strong> Población indígena desplazada</small><br>                 <small><strong>📅Fecha:</strong> 27/05/2026</small><br>                 <p style="font-size:11px;">                     Los pueblos y barrios originarios de Culhuacán cerraron este martes de forma total e indefinida la Avenida Santa Ana                 </p>                 <a href='https://www.somoselmedio.com/culhuacan-predio-ejidal-alcalde-coyoacan/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_0e8e65e994fabe40dcab54217b936e8c.setContent(html_49da139386fd8265153d2f50b146b53c);
+            
+        
+
+        circle_marker_02b680f428da931a05824d06b67df6c3.bindPopup(popup_0e8e65e994fabe40dcab54217b936e8c)
+        ;
+
+        
+    
+    
+            circle_marker_02b680f428da931a05824d06b67df6c3.bindTooltip(
+                `<div>
+                     Nahuas - Pueblos originarios de Culhuacán toman Av. Santa Ana; denuncian invasión de predio ejidal con permiso del alcalde Giovani Gutiérrez
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_7b424221ceffe8057d7d615df9c258e6.addTo(map_0588f560676deab212f1aece726fe757);
+        
+    
+            var feature_group_fdb159751975e9852efb92212b172e5e = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_b9efe931d99f403f2d1deb864a8778c9 = L.circleMarker(
+                [17.4905531, -99.1322116],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_fdb159751975e9852efb92212b172e5e);
+        
+    
+        var popup_b3a04a5aecdffa55529de03c7615f3ff = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_3e4756f19ae8e6d095d3e414b34e7fd0 = $(`<div id="html_3e4756f19ae8e6d095d3e414b34e7fd0" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Llevan violencia de Guerrero ante la CPI</strong><br>                 <small><strong>📌Lugar:</strong> Chilapa de Álvarez, Guerrero</small><br>                 <small><strong>👥Pueblo:</strong> Nahuas</small><br>                 <small><strong>🌍Tipo:</strong> Crimen organizado</small><br>                 <small><strong>📅Fecha:</strong> 27/05/2026</small><br>                 <p style="font-size:11px;">                     Marcela de Jesús Natalia, activista y desplazada indígena, acudió a la Corte Penal Internacional (CPI)                 </p>                 <a href='https://pulsoslp.com.mx/nacional/llevan-violencia-de-guerrero-ante-la-cpi/2051713' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_b3a04a5aecdffa55529de03c7615f3ff.setContent(html_3e4756f19ae8e6d095d3e414b34e7fd0);
+            
+        
+
+        circle_marker_b9efe931d99f403f2d1deb864a8778c9.bindPopup(popup_b3a04a5aecdffa55529de03c7615f3ff)
+        ;
+
+        
+    
+    
+            circle_marker_b9efe931d99f403f2d1deb864a8778c9.bindTooltip(
+                `<div>
+                     Nahuas - Llevan violencia de Guerrero ante la CPI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_3150dea31d5157af289e23ed0d4d3d18 = L.circleMarker(
+                [18.5035001, -103.4768722],
+                {"bubblingMouseEvents": true, "color": "black", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "black", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_fdb159751975e9852efb92212b172e5e);
+        
+    
+        var popup_6ec44e09e1253b7a7cdb244a7757c454 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_602b19da8ce9c73075021c4735ea9aa7 = $(`<div id="html_602b19da8ce9c73075021c4735ea9aa7" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Reportan ataque de explosivos con drones</strong><br>                 <small><strong>📌Lugar:</strong> Santa María Ostula, Michoacán</small><br>                 <small><strong>👥Pueblo:</strong> Nahuas</small><br>                 <small><strong>🌍Tipo:</strong> Crimen organizado</small><br>                 <small><strong>📅Fecha:</strong> 27/05/2026</small><br>                 <p style="font-size:11px;">                     La mañana de este miércoles, alrededor de las 7:30 horas, la Comunidad Indígena de Santa María Ostula                 </p>                 <a href='https://www.quadratin.com.mx/justicia/reportan-ataque-de-explosivos-con-drones-en-santa-maria-ostula-aquila/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_6ec44e09e1253b7a7cdb244a7757c454.setContent(html_602b19da8ce9c73075021c4735ea9aa7);
+            
+        
+
+        circle_marker_3150dea31d5157af289e23ed0d4d3d18.bindPopup(popup_6ec44e09e1253b7a7cdb244a7757c454)
+        ;
+
+        
+    
+    
+            circle_marker_3150dea31d5157af289e23ed0d4d3d18.bindTooltip(
+                `<div>
+                     Nahuas - Reportan ataque de explosivos con drones
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_fdb159751975e9852efb92212b172e5e.addTo(map_0588f560676deab212f1aece726fe757);
+        
+    
+            var feature_group_186192f2927e4b51b033b6c9bda7fea3 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_43416a753616bd16400fac15ae2bd89f = L.circleMarker(
+                [17.208558, -98.0383524],
+                {"bubblingMouseEvents": true, "color": "purple", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "purple", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_186192f2927e4b51b033b6c9bda7fea3);
+        
+    
+        var popup_d1f50a774f4d5269de4d49fba6049c28 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_f99ac4f86031ad55bd1b9ea693ef270c = $(`<div id="html_f99ac4f86031ad55bd1b9ea693ef270c" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Advierte MULT con protestas en caso de liberar a líder del MULTI</strong><br>                 <small><strong>📌Lugar:</strong> Santiago Juxtlahuaca, Oaxaca</small><br>                 <small><strong>👥Pueblo:</strong> Triquis</small><br>                 <small><strong>🌍Tipo:</strong> Político</small><br>                 <small><strong>📅Fecha:</strong> 27/05/2026</small><br>                 <p style="font-size:11px;">                     El integrante de la Organización Política del Movimiento de Unificación y Lucha Triqui (MULT)                 </p>                 <a href='https://www.facebook.com/share/p/1BurSuTuY6/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_d1f50a774f4d5269de4d49fba6049c28.setContent(html_f99ac4f86031ad55bd1b9ea693ef270c);
+            
+        
+
+        circle_marker_43416a753616bd16400fac15ae2bd89f.bindPopup(popup_d1f50a774f4d5269de4d49fba6049c28)
+        ;
+
+        
+    
+    
+            circle_marker_43416a753616bd16400fac15ae2bd89f.bindTooltip(
+                `<div>
+                     Triquis - Advierte MULT con protestas en caso de liberar a líder del MULTI
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_186192f2927e4b51b033b6c9bda7fea3.addTo(map_0588f560676deab212f1aece726fe757);
+        
+    
+            var feature_group_7dbbfd18c337a87d95be8dbb9c0d052c = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_f963fc42cbbcff33d07289055efc7636 = L.circleMarker(
+                [25.601363, -109.054311],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_7dbbfd18c337a87d95be8dbb9c0d052c);
+        
+    
+        var popup_d5abb93882c52fb05fb3a5edfa94ae04 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_964303a8257b12a58e529e804ce53725 = $(`<div id="html_964303a8257b12a58e529e804ce53725" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Melina Sandoval, integrante del colectivo Aquí No, acusó consultas “amañadas</strong><br>                 <small><strong>📌Lugar:</strong> Topolobampo, Sinaloa</small><br>                 <small><strong>👥Pueblo:</strong> Yoreme</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 27/05/2026</small><br>                 <p style="font-size:11px;">                     La Bahía de Ohuira, un ecosistema vital en el norte de Sinaloa, enfrenta una “amenaza mortal                 </p>                 <a href='https://julioastillero.com/indigenas-mayos-denuncian-consultas-de-escritorio-y-despojo-de-agua-por-megaproyecto-mexinol/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_d5abb93882c52fb05fb3a5edfa94ae04.setContent(html_964303a8257b12a58e529e804ce53725);
+            
+        
+
+        circle_marker_f963fc42cbbcff33d07289055efc7636.bindPopup(popup_d5abb93882c52fb05fb3a5edfa94ae04)
+        ;
+
+        
+    
+    
+            circle_marker_f963fc42cbbcff33d07289055efc7636.bindTooltip(
+                `<div>
+                     Yoreme - Melina Sandoval, integrante del colectivo Aquí No, acusó consultas “amañadas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_9c8869af95747181792ad4e723a2f25f = L.circleMarker(
+                [30.986517, -110.2888925],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_7dbbfd18c337a87d95be8dbb9c0d052c);
+        
+    
+        var popup_5e6ede20d89939386d02d0d020c62237 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_ce7c309e5be1530611a6bc4d2dd421ce = $(`<div id="html_ce7c309e5be1530611a6bc4d2dd421ce" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Un juez está a punto de archivar para siempre el desastre del río Sonora</strong><br>                 <small><strong>📌Lugar:</strong> Cananea, Sonora</small><br>                 <small><strong>👥Pueblo:</strong> Pimas</small><br>                 <small><strong>🌍Tipo:</strong> Medioambiental</small><br>                 <small><strong>📅Fecha:</strong> 27/05/2026</small><br>                 <p style="font-size:11px;">                     A casi doce años de que la mina Buenavista del Cobre, de Grupo México                 </p>                 <a href='https://piedepagina.mx/un-juez-esta-a-punto-de-archivar-para-siempre-el-desastre-del-rio-sonora/' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_5e6ede20d89939386d02d0d020c62237.setContent(html_ce7c309e5be1530611a6bc4d2dd421ce);
+            
+        
+
+        circle_marker_9c8869af95747181792ad4e723a2f25f.bindPopup(popup_5e6ede20d89939386d02d0d020c62237)
+        ;
+
+        
+    
+    
+            circle_marker_9c8869af95747181792ad4e723a2f25f.bindTooltip(
+                `<div>
+                     Pimas - Un juez está a punto de archivar para siempre el desastre del río Sonora
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_7dbbfd18c337a87d95be8dbb9c0d052c.addTo(map_0588f560676deab212f1aece726fe757);
+        
+    
+            var feature_group_c540700ad1b8e0db7e63193bf9ea6b08 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_c540700ad1b8e0db7e63193bf9ea6b08.addTo(map_0588f560676deab212f1aece726fe757);
+        
+    
+            var feature_group_347d0934a74ff20d5365a7d1b1875303 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_347d0934a74ff20d5365a7d1b1875303.addTo(map_0588f560676deab212f1aece726fe757);
+        
+    
+            var feature_group_c65e8b75f7ad2aaf7edfa7ff937f673b = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_c65e8b75f7ad2aaf7edfa7ff937f673b.addTo(map_0588f560676deab212f1aece726fe757);
+        
+    
+            var feature_group_dbd2aa9ee51fa628b31e05e63606bf52 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_4cc60c1deb2786ddc5ba91242dacb596 = L.circleMarker(
+                [20.9710989, -98.1684228],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_dbd2aa9ee51fa628b31e05e63606bf52);
+        
+    
+        var popup_5f8b49cda81855f854da8dc526e2dcd8 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_b9f18c702728ab56fefcd1f256e0fb17 = $(`<div id="html_b9f18c702728ab56fefcd1f256e0fb17" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Habitantes de Chicontepec piden rehabilitar caminos y puentes para comunidades indígenas</strong><br>                 <small><strong>📌Lugar:</strong> Chicontepec de Tejeda, Veracruz</small><br>                 <small><strong>👥Pueblo:</strong> Nahuas</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 27/05/2026</small><br>                 <p style="font-size:11px;">                     Habitantes y representantes de comunidades de la zona norte de Chicontepec                 </p>                 <a href='https://oem.com.mx/diariodexalapa/local/habitantes-de-chicontepec-piden-rehabilitar-caminos-y-puentes-para-comunidades-indigenas-30211215' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_5f8b49cda81855f854da8dc526e2dcd8.setContent(html_b9f18c702728ab56fefcd1f256e0fb17);
+            
+        
+
+        circle_marker_4cc60c1deb2786ddc5ba91242dacb596.bindPopup(popup_5f8b49cda81855f854da8dc526e2dcd8)
+        ;
+
+        
+    
+    
+            circle_marker_4cc60c1deb2786ddc5ba91242dacb596.bindTooltip(
+                `<div>
+                     Nahuas - Habitantes de Chicontepec piden rehabilitar caminos y puentes para comunidades indígenas
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_555903374d433d235d03054894f4dfd7 = L.circleMarker(
+                [18.6343763, -97.637373],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_dbd2aa9ee51fa628b31e05e63606bf52);
+        
+    
+        var popup_fe5ab3d287a3f01147b3210fab2ca127 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_fbe2dd425eb6d67712b8dae1c829185d = $(`<div id="html_fbe2dd425eb6d67712b8dae1c829185d" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Habitantes de San Marcos Tlacoyalco exigen mayor atención y recursos al Ayuntamiento de Tlacotepec</strong><br>                 <small><strong>📌Lugar:</strong> Tlacotepec de Benito Juárez, Puebla</small><br>                 <small><strong>👥Pueblo:</strong> Popoloca</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 27/05/2026</small><br>                 <p style="font-size:11px;">                     Habitantes de la junta auxiliar de San Marcos Tlacoyalco se manifestaron este lunes                 </p>                 <a href='https://nm25.municipiospuebla.mx/tlacotepec-de-benito-juarez/habitantes-de-san-marcos-tlacoyalco-exigen-mayor-atencion-y-recursos-al' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_fe5ab3d287a3f01147b3210fab2ca127.setContent(html_fbe2dd425eb6d67712b8dae1c829185d);
+            
+        
+
+        circle_marker_555903374d433d235d03054894f4dfd7.bindPopup(popup_fe5ab3d287a3f01147b3210fab2ca127)
+        ;
+
+        
+    
+    
+            circle_marker_555903374d433d235d03054894f4dfd7.bindTooltip(
+                `<div>
+                     Popoloca - Habitantes de San Marcos Tlacoyalco exigen mayor atención y recursos al Ayuntamiento de Tlacotepec
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var circle_marker_c0f3b38aab9fb095ffa955e5553c557f = L.circleMarker(
+                [27.0459378, -109.6779996],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.85, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_dbd2aa9ee51fa628b31e05e63606bf52);
+        
+    
+        var popup_04326e33156dbb6b7c81836faef018b1 = L.popup({
+  "maxWidth": 300,
+});
+
+        
+            
+                var html_6525cb991677291fa2c7a03110a27317 = $(`<div id="html_6525cb991677291fa2c7a03110a27317" style="width: 100.0%; height: 100.0%;">             <div style="width:280px;">                 <strong>Toman carretera Etchojoa-Bacobampo</strong><br>                 <small><strong>📌Lugar:</strong> Etchojoa, Sonora</small><br>                 <small><strong>👥Pueblo:</strong> Mayos</small><br>                 <small><strong>🌍Tipo:</strong> Social</small><br>                 <small><strong>📅Fecha:</strong> 27/05/2026</small><br>                 <p style="font-size:11px;">                     Representantes del Gobierno Tradicional de los Ocho Pueblos Mayos                 </p>                 <a href='https://diariodelyaqui.mx/sonora/toman-carretera-etchojoa-bacobampo/134864' target='_blank'>Ver más información</a>             </div>             </div>`)[0];
+                popup_04326e33156dbb6b7c81836faef018b1.setContent(html_6525cb991677291fa2c7a03110a27317);
+            
+        
+
+        circle_marker_c0f3b38aab9fb095ffa955e5553c557f.bindPopup(popup_04326e33156dbb6b7c81836faef018b1)
+        ;
+
+        
+    
+    
+            circle_marker_c0f3b38aab9fb095ffa955e5553c557f.bindTooltip(
+                `<div>
+                     Mayos - Toman carretera Etchojoa-Bacobampo
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            feature_group_dbd2aa9ee51fa628b31e05e63606bf52.addTo(map_0588f560676deab212f1aece726fe757);
+        
+    
+            var layer_control_c2b89fce6c121c8b79b974306d7068f6_layers = {
+                base_layers : {
+                    "Conflictos" : tile_layer_649ab0ff62b5e3fac5497dc771c1fca1,
+                },
+                overlays :  {
+                    "Electoral" : feature_group_8ff1ecd379a38bb51ffc4d8e9fe139e7,
+                    "Poblaci\u00f3n ind\u00edgena desplazada" : feature_group_7b424221ceffe8057d7d615df9c258e6,
+                    "Crimen organizado" : feature_group_fdb159751975e9852efb92212b172e5e,
+                    "Pol\u00edtico" : feature_group_186192f2927e4b51b033b6c9bda7fea3,
+                    "Medioambiental" : feature_group_7dbbfd18c337a87d95be8dbb9c0d052c,
+                    "Personas ind\u00edgenas desaparecidas" : feature_group_c540700ad1b8e0db7e63193bf9ea6b08,
+                    "Agrario" : feature_group_347d0934a74ff20d5365a7d1b1875303,
+                    "Religioso" : feature_group_c65e8b75f7ad2aaf7edfa7ff937f673b,
+                    "Social" : feature_group_dbd2aa9ee51fa628b31e05e63606bf52,
+                },
+            };
+            let layer_control_c2b89fce6c121c8b79b974306d7068f6 = L.control.layers(
+                layer_control_c2b89fce6c121c8b79b974306d7068f6_layers.base_layers,
+                layer_control_c2b89fce6c121c8b79b974306d7068f6_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_0588f560676deab212f1aece726fe757);
+
+        
+    
+            map_0588f560676deab212f1aece726fe757.fitBounds(
+                [[19.3503329, -99.1620971], [25.601363, -109.054311], [30.986517, -110.2888925], [17.4905531, -99.1322116], [18.5035001, -103.4768722], [17.208558, -98.0383524], [20.9710989, -98.1684228], [18.6343763, -97.637373], [27.0459378, -109.6779996]],
+                {}
+            );
+        
+</script>
+</html>
